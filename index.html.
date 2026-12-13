@@ -1,0 +1,46 @@
+
+<section id="login-ceo" style="padding:30px;text-align:center;background:#101827;color:white;border-radius:15px;margin:20px;">
+  <h2>LOGIN CEO</h2>
+  <p>CECEP RABOWO - KANTOR VIRTUAL AI</p>
+
+  <input id="email" type="email" placeholder="Email CEO"
+    style="padding:12px;width:90%;margin:8px;">
+
+  <input id="password" type="password" placeholder="Password"
+    style="padding:12px;width:90%;margin:8px;">
+
+  <button onclick="loginCEO()"
+    style="padding:12px 25px;background:#16a34a;color:white;border:0;border-radius:8px;">
+    MASUK CEO
+  </button>
+
+  <p id="pesan"></p>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "ISI_API_KEY",
+  authDomain: "ISI_AUTH_DOMAIN",
+  projectId: "ISI_PROJECT_ID",
+  appId: "ISI_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.loginCEO = async function() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const pesan = document.getElementById("pesan");
+
+  try {
+    const hasil = await signInWithEmailAndPassword(auth, email, password);
+    pesan.textContent = "Login berhasil. Selamat datang CEO!";
+  } catch (error) {
+    pesan.textContent = "Login gagal. Periksa email dan password.";
+  }
+};
+</script>
